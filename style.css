@@ -299,6 +299,44 @@ p { margin: 0 0 18px; }
 .about p, .research > p, .beyond p, .contact p { max-width: var(--prose); }
 .about { margin-bottom: 64px; }
 
+/* Name in Persian + pronunciation button */
+.name-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: -6px 0 24px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.name-fa {
+  font-family: 'Vazirmatn', var(--sans);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--heading);
+}
+.say-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 13px 5px 10px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease, transform .15s ease;
+}
+.say-name[hidden] { display: none; }
+.say-name:hover { border-color: color-mix(in srgb, var(--accent) 40%, transparent); transform: translateY(-1px); }
+.say-name .icon { font-size: 16px; }
+.say-name.is-playing .wave { animation: speaker-wave 0.9s ease-in-out infinite; }
+.say-name.is-playing .wave-2 { animation-delay: .15s; }
+@keyframes speaker-wave { 0%, 100% { opacity: 1; } 50% { opacity: .15; } }
+
 /* Consistent section headings */
 .section-heading {
   display: flex;
@@ -694,6 +732,8 @@ footer a:hover { color: var(--accent); text-decoration: none; }
   .eyebrow { font-size: 10.5px; letter-spacing: 1.3px; }
   h1 { font-size: 34px; letter-spacing: -1px; }
   .lead { font-size: 19px; }
+  .name-line { gap: 6px 12px; margin-top: -8px; }
+  .name-fa { font-size: 18px; }
   h2 { font-size: 22px; }
 
   .timeline { --date-col: 64px; --gap: 26px; }

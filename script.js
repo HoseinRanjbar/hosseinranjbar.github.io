@@ -145,3 +145,16 @@ document.querySelectorAll('.paper-links details pre').forEach(pre => {
     } catch {}
   });
 });
+
+/* ---------- "Hear my name" pronunciation ---------- */
+const sayName = document.getElementById('say-name');
+const nameAudio = document.getElementById('name-audio');
+if (sayName && nameAudio && nameAudio.canPlayType('audio/mpeg')) {
+  sayName.hidden = false;
+  sayName.addEventListener('click', () => {
+    nameAudio.currentTime = 0;
+    nameAudio.play().catch(() => {});
+  });
+  nameAudio.addEventListener('play', () => sayName.classList.add('is-playing'));
+  ['pause', 'ended'].forEach(type => nameAudio.addEventListener(type, () => sayName.classList.remove('is-playing')));
+}
