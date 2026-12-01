@@ -3,48 +3,103 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hossein Ranjbar</title>
   <meta name="description" content="Hossein Ranjbar is a PhD researcher at Université Paris-Saclay, working on sign language synthesis, human motion generation, and generative AI.">
   <meta name="theme-color" content="#146b68">
-  <title>Hossein Ranjbar</title>
+  <link rel="canonical" href="https://hosseinranjbar.com/">
+
+  <!-- Link previews (LinkedIn, Slack, X, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hosseinranjbar.com/">
+  <meta property="og:title" content="Hossein Ranjbar">
+  <meta property="og:description" content="Hossein Ranjbar is a PhD researcher at Université Paris-Saclay, working on sign language synthesis, human motion generation, and generative AI.">
+  <meta property="og:image" content="https://hosseinranjbar.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hossein Ranjbar, PhD Researcher at Université Paris-Saclay">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Apply the saved theme before the page paints, so dark mode never flashes white -->
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Libre+Baskerville:wght@400;700&display=swap">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
-  <link rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 <body>
+
+<!-- Icon set (used below with <use href="#i-…">) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-github" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 448 512"><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></symbol>
+  <symbol id="i-scholar" viewBox="0 0 512 512"><path fill="currentColor" d="M390.9 298.5c0 0 0 .1 .1 .1c9.2 19.4 14.4 41.1 14.4 64C405.3 445.1 338.5 512 256 512s-149.3-66.9-149.3-149.3c0-22.9 5.2-44.6 14.4-64h0c1.7-3.6 3.6-7.2 5.6-10.7c4.4-7.6 9.4-14.7 15-21.3c27.4-32.6 68.5-53.3 114.4-53.3c33.6 0 64.6 11.1 89.6 29.9c9.1 6.9 17.4 14.7 24.8 23.5c5.6 6.6 10.6 13.8 15 21.3c2 3.4 3.8 7 5.5 10.5zm26.4-18.8c-30.1-58.4-91-98.4-161.3-98.4s-131.2 40-161.3 98.4L0 202.7 256 0 512 202.7l-94.7 77.1z"/></symbol>
+  <symbol id="i-orcid" viewBox="0 0 512 512"><path fill="currentColor" d="M294.75 188.19h-45.92V342h47.47c67.62 0 83.12-51.34 83.12-76.91 0-41.64-26.54-76.9-84.67-76.9zM256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm-80.79 360.76h-29.84v-207.5h29.84zm-14.92-231.14a19.57 19.57 0 1 1 19.57-19.57 19.64 19.64 0 0 1-19.57 19.57zM300 369h-81V161.26h80.6c76.73 0 110.44 54.83 110.44 103.85C410 318.39 368.38 369 300 369z"/></symbol>
+  <symbol id="i-arxiv" viewBox="0 0 24 24"><path fill="currentColor" d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></g></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></g></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></g></symbol>
+  <symbol id="i-braces" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></g></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></g></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></g></symbol>
+</svg>
+
 <a class="skip" href="#main">Skip to content</a>
-<header class="topbar">
-  <a class="wordmark" href="#about">Hossein Ranjbar<span class="wordmark-dot">.</span></a>
-  <nav aria-label="Main navigation"><a href="#about">About</a><a href="#publications">Publications</a><a href="#research">Research</a><a href="#beyond">Beyond research</a></nav>
-  <button class="theme-button" id="theme" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.8 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10 10.1Z"/></svg></button>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="wordmark" href="#about">Hossein Ranjbar<span class="wordmark-dot">.</span></a>
+    <nav aria-label="Main navigation"><a href="#about">About</a><a href="#publications">Publications</a><a href="#research">Research</a><a href="#beyond">Beyond research</a></nav>
+    <button class="theme-button" id="theme" type="button" aria-label="Switch to dark theme" title="Switch theme">
+      <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+    </button>
+  </div>
 </header>
+
 <div class="layout">
 <aside class="profile" aria-label="Profile">
-  <img class="portrait" src="assets/Hossein_Ranjbar_Pic.jpg" alt="Hossein Ranjbar" width="228" height="228">
+  <picture class="portrait-frame">
+    <source srcset="assets/portrait.webp" type="image/webp">
+    <img class="portrait" src="assets/portrait.jpg" alt="Hossein Ranjbar" width="600" height="800" fetchpriority="high">
+  </picture>
   <h2>Hossein Ranjbar</h2>
   <p class="role">PhD Researcher</p>
   <p class="affiliation">Université Paris-Saclay<br>LISN · Sign Language Group</p>
-  <p class="location"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 8c0 5-6 9-6 9S4 13 4 8a6 6 0 1 1 12 0Z"/><circle cx="10" cy="8" r="2"/></svg> Paris, France</p>
-  <!-- <div class="profile-links"><a href="https://github.com/HoseinRanjbar">GitHub</a><a href="https://www.linkedin.com/in/hosein-ranjbar-45311723a/">LinkedIn</a><a href="https://orcid.org/0009-0001-5396-1206">ORCID</a><a href="https://scholar.google.com/citations?user=EeTnIAwAAAAJ&hl=en">Scholar</a></div> -->
+  <p class="location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Paris, France</p>
   <div class="profile-links">
-  <a href="https://github.com/HoseinRanjbar"
-     aria-label="GitHub" title="GitHub">
-    <i class="fa-brands fa-github" aria-hidden="true"></i>
-  </a>
-
-  <a href="https://www.linkedin.com/in/hosein-ranjbar-45311723a/"
-     aria-label="LinkedIn" title="LinkedIn">
-    <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
-  </a>
-
-  <a href="https://scholar.google.com/citations?user=EeTnIAwAAAAJ&amp;hl=en"
-     aria-label="Google Scholar" title="Google Scholar">
-    <i class="fa-brands fa-google-scholar" aria-hidden="true"></i>
-  </a>
-</div>
-  <div class="sidebar-note"><span class="small-label">Research interests</span><p>Sign language technology<br>Human motion generation<br>Generative AI<br>Computer Vision<br>Natural Language Processing</p></div>
+    <a href="https://github.com/HoseinRanjbar" aria-label="GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+    <a href="https://www.linkedin.com/in/hosein-ranjbar-45311723a/" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+    <a href="https://scholar.google.com/citations?user=EeTnIAwAAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><svg class="icon" aria-hidden="true"><use href="#i-scholar"/></svg></a>
+  </div>
+  <div class="sidebar-note">
+    <span class="small-label">Research interests</span>
+    <ul class="interest-tags">
+      <li>Sign language technology</li>
+      <li>Human motion generation</li>
+      <li>Generative AI</li>
+      <li>Computer Vision</li>
+      <li>Natural Language Processing</li>
+    </ul>
+  </div>
 </aside>
+
 <main id="main">
   <section id="about" class="about">
     <p class="eyebrow">SIGN LANGUAGE · HUMAN MOTION · GENERATIVE AI</p>
@@ -54,23 +109,32 @@
     <p>Previously, I was a Research Associate at the Chair of Language, Technology and Accessibility at the <a href="https://www.cl.uzh.ch/en/research-groups/accessibility.html">University of Zurich</a>, where I worked on sign language synthesis and AI-assisted sign language video editing under the supervision of Prof. Sarah Ebling. I received my MSc in Mechatronics Engineering from Sharif University of Technology, where I conducted research in the Social and Cognitive Robotics Lab under the supervision of Dr. Alireza Taheri. My master’s thesis focused on continuous sign language recognition, through which I gained experience in computer vision, natural language processing, and graph neural networks. I also received my BSc in Mechanical Engineering from Sharif University of Technology, where my undergraduate project focused on biomechanics, specifically estimating loads on the human spine.</p>
     <p>My work brings together computer vision, language, and motion—from recognizing signs to generating them.</p>
   </section>
+
   <section id="news" class="news">
-    <h2>News</h2>
-    <div class="news-row"><time datetime="2026-10">Oct 2026</time><p>I started my PhD at Université Paris-Saclay and LISN, working on sign language synthesis.</p></div>
-    <div class="news-row"><time datetime="2025-09">Sep 2025</time><p>Our work on <a href="https://doi.org/10.1145/3742886.3756746">AI-assisted sign language video editing</a> was presented at SLTAT 2025 in Berlin.</p></div>
-    <div class="news-row"><time datetime="2025-05">May 2025</time><p><a href="https://doi.org/10.1109/ACCESS.2025.3574074">ISLR101</a>, our Iranian Sign Language recognition dataset, was published in IEEE Access.</p></div>
+    <div class="section-heading"><h2>News</h2></div>
+    <div class="timeline">
+      <div class="news-row"><time datetime="2026-10">Oct 2026</time><p>I started my PhD at Université Paris-Saclay and LISN, working on sign language synthesis.</p></div>
+      <div class="news-row"><time datetime="2025-09">Sep 2025</time><p>Our work on <a href="https://doi.org/10.1145/3742886.3756746">AI-assisted sign language video editing</a> was presented at SLTAT 2025 in Berlin.</p></div>
+      <div class="news-row"><time datetime="2025-05">May 2025</time><p><a href="https://doi.org/10.1109/ACCESS.2025.3574074">ISLR101</a>, our Iranian Sign Language recognition dataset, was published in IEEE Access.</p></div>
+    </div>
   </section>
+
   <section id="publications">
-    <div class="section-heading"><h2>Selected publications</h2><a class="quiet-link" href="https://orcid.org/0009-0001-5396-1206">Publication record</a></div>
+    <div class="section-heading"><h2>Selected publications</h2><a class="quiet-link" href="https://orcid.org/0009-0001-5396-1206"><svg class="icon" aria-hidden="true"><use href="#i-orcid"/></svg>Publication record</a></div>
+
     <article class="paper">
-      <div class="paper-art">
-      <img
-        src="assets/emotion-pic.png"
-        alt="Emotion Recognition Architecture"
-        loading="lazy">
-      </div>
-      <!-- <div class="paper-art art-edit" aria-hidden="true"><svg viewBox="0 0 180 114"><rect x="16" y="18" width="148" height="78" rx="5"/><rect x="25" y="27" width="80" height="49" rx="2"/><path d="M57 45a8 8 0 1 0 16 0a8 8 0 1 0-16 0M65 54v18m0-12L48 67m17-7 18-12"/><path d="M115 33h36m-36 10h28m-28 11h36M27 85h25m5 0h35m6 0h28m5 0h22"/><path class="highlight" d="M57 85h35"/></svg><span>Video editing</span></div> -->
-      <div class="paper-content"><p class="venue">SLTAT / IVA Adjunct · 2025</p><h3><a href="https://doi.org/10.1145/3742886.3756746">Multimodal Emotion Recognition and Sentiment Analysis in Multi-Part Conversation Contexts</a></h3><p class="authors">Aref Farhadipour<strong>Hossein Ranjbar</strong>, Masoumeh Chapariniya, Teodora Vukovic, Sarah Ebling, Volker Dellwo</p><p class="paper-summary">Combining text, speech, facial expressions, and video for emotion recognition and sentiment analysis on MELD.</p><div class="paper-links"><a href="https://arxiv.org/abs/2503.06805">Paper</a><details><summary>BibTeX</summary><pre>@inproceedings{farhadipour2025multimodal,
+      <a class="paper-art" href="assets/emotion-pic.png" data-lightbox>
+        <img src="assets/emotion-pic.png" alt="Emotion Recognition Architecture" loading="lazy" decoding="async">
+        <span class="zoom-hint" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+      </a>
+      <div class="paper-content">
+        <p class="venue">SLTAT / IVA Adjunct · 2025</p>
+        <h3><a href="https://doi.org/10.1145/3742886.3756746">Multimodal Emotion Recognition and Sentiment Analysis in Multi-Part Conversation Contexts</a></h3>
+        <p class="authors">Aref Farhadipour<strong>Hossein Ranjbar</strong>, Masoumeh Chapariniya, Teodora Vukovic, Sarah Ebling, Volker Dellwo</p>
+        <p class="paper-summary">Combining text, speech, facial expressions, and video for emotion recognition and sentiment analysis on MELD.</p>
+        <div class="paper-links">
+          <a href="https://arxiv.org/abs/2503.06805"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Paper</a>
+          <details><summary><svg class="icon" aria-hidden="true"><use href="#i-braces"/></svg>BibTeX</summary><pre>@inproceedings{farhadipour2025multimodal,
   title={Multimodal Emotion Recognition and Sentiment Analysis in Multi-Part Conversation Contexts},
   author={Farhadipour, Aref and Ranjbar, Hossein and Chapariniya, Masoumeh and Vukovic, Teodora and Ebling, Sarah and Dellwo, Volker},
   year={2025},
@@ -78,79 +142,130 @@
   archivePrefix={arXiv},
   primaryClass={cs.CV},
   url={https://arxiv.org/abs/2503.06805}
-}</pre>
-      </details>
-    </div>
-  </div>
-
-</article>
-    <article class="paper">
-      <div class="paper-art">
-      <img
-        src="assets/sign_language_editing_interface.gif"
-        alt="Demonstration of the sign language video editing interface"
-        loading="lazy">
+}</pre></details>
+        </div>
       </div>
-      <!-- <div class="paper-art art-edit" aria-hidden="true"><svg viewBox="0 0 180 114"><rect x="16" y="18" width="148" height="78" rx="5"/><rect x="25" y="27" width="80" height="49" rx="2"/><path d="M57 45a8 8 0 1 0 16 0a8 8 0 1 0-16 0M65 54v18m0-12L48 67m17-7 18-12"/><path d="M115 33h36m-36 10h28m-28 11h36M27 85h25m5 0h35m6 0h28m5 0h22"/><path class="highlight" d="M57 85h35"/></svg><span>Video editing</span></div> -->
-      <div class="paper-content"><p class="venue">SLTAT / IVA Adjunct · 2025</p><h3><a href="https://doi.org/10.1145/3742886.3756746">Towards an AI-based Sign Language Video Editing Interface</a></h3><p class="authors"><strong>Hossein Ranjbar</strong>, Lisa Arter, Laura Setz, Alessia Battisti, Sarah Ebling</p><p class="paper-summary">An interface for correcting generated sign language videos with recorded replacement motions.</p><div class="paper-links"><a href="https://doi.org/10.1145/3742886.3756746">Paper</a><a href="https://www.youtube.com/watch?v=TTLYNapVK3M">Video demo</a><details><summary>BibTeX</summary><pre>@inproceedings{ranjbar2025editing,
+    </article>
+
+    <article class="paper">
+      <a class="paper-art is-video" href="assets/editing-interface.mp4" data-lightbox="video">
+        <video autoplay muted loop playsinline preload="metadata" poster="assets/editing-interface-poster.jpg" aria-label="Demonstration of the sign language video editing interface">
+          <source src="assets/editing-interface.webm" type="video/webm">
+          <source src="assets/editing-interface.mp4" type="video/mp4">
+        </video>
+        <span class="zoom-hint" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+      </a>
+      <div class="paper-content">
+        <p class="venue">SLTAT / IVA Adjunct · 2025</p>
+        <h3><a href="https://doi.org/10.1145/3742886.3756746">Towards an AI-based Sign Language Video Editing Interface</a></h3>
+        <p class="authors"><strong>Hossein Ranjbar</strong>, Lisa Arter, Laura Setz, Alessia Battisti, Sarah Ebling</p>
+        <p class="paper-summary">An interface for correcting generated sign language videos with recorded replacement motions.</p>
+        <div class="paper-links">
+          <a href="https://doi.org/10.1145/3742886.3756746"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Paper</a>
+          <a href="https://www.youtube.com/watch?v=TTLYNapVK3M"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Video demo</a>
+          <details><summary><svg class="icon" aria-hidden="true"><use href="#i-braces"/></svg>BibTeX</summary><pre>@inproceedings{ranjbar2025editing,
   title={Towards an AI-based Sign Language Video Editing Interface},
   author={Ranjbar, Hossein and Arter, Lisa and Setz, Laura and Battisti, Alessia and Ebling, Sarah},
   booktitle={Adjunct Proceedings of the 25th ACM International Conference on Intelligent Virtual Agents},
   year={2025},
   doi={10.1145/3742886.3756746}
-}</pre></details></div></div>
+}</pre></details>
+        </div>
+      </div>
     </article>
-    <article class="paper">
 
-  <div class="paper-art">
-  <img
-    src="assets/ISLR101-architecture.png"
-    alt="Baselines"
-    loading="lazy">
-  </div>
-      
-      <!-- <div class="paper-art art-data" aria-hidden="true"><svg viewBox="0 0 180 114"><g><rect x="20" y="20" width="40" height="32" rx="3"/><rect x="70" y="20" width="40" height="32" rx="3"/><rect x="120" y="20" width="40" height="32" rx="3"/><rect x="20" y="62" width="40" height="32" rx="3"/><rect x="70" y="62" width="40" height="32" rx="3"/><rect x="120" y="62" width="40" height="32" rx="3"/></g><g class="signers"><path d="M40 29v15m-10-7 10 3 10-8M90 29v15m-10-12 10 8 10-3M140 29v15m-10-7 10 3 10-8M40 71v15m-10-12 10 8 10-3M90 71v15m-10-7 10 3 10-8M140 71v15m-10-12 10 8 10-3"/></g></svg><span>ISLR101 dataset</span></div> -->
-      <div class="paper-content"><p class="venue">IEEE Access · 2025</p><h3><a href="https://doi.org/10.1109/ACCESS.2025.3574074">ISLR101: An Iranian Word-Level Sign Language Recognition Dataset</a></h3><p class="authors"><strong>Hossein Ranjbar</strong>, Alireza Taheri</p><p class="paper-summary">4,614 videos, 101 signs, and 10 signers, with visual and skeleton-based recognition baselines.</p><div class="paper-links"><a href="https://doi.org/10.1109/ACCESS.2025.3574074">Paper</a><a href="https://arxiv.org/abs/2503.12451">arXiv</a><details><summary>BibTeX</summary><pre>@article{ranjbar2025islr101,
+    <article class="paper">
+      <a class="paper-art" href="assets/ISLR101-architecture.png" data-lightbox>
+        <img src="assets/ISLR101-architecture.png" alt="Baselines" loading="lazy" decoding="async">
+        <span class="zoom-hint" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+      </a>
+      <div class="paper-content">
+        <p class="venue">IEEE Access · 2025</p>
+        <h3><a href="https://doi.org/10.1109/ACCESS.2025.3574074">ISLR101: An Iranian Word-Level Sign Language Recognition Dataset</a></h3>
+        <p class="authors"><strong>Hossein Ranjbar</strong>, Alireza Taheri</p>
+        <p class="paper-summary">4,614 videos, 101 signs, and 10 signers, with visual and skeleton-based recognition baselines.</p>
+        <div class="paper-links">
+          <a href="https://doi.org/10.1109/ACCESS.2025.3574074"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Paper</a>
+          <a href="https://arxiv.org/abs/2503.12451"><svg class="icon" aria-hidden="true"><use href="#i-arxiv"/></svg>arXiv</a>
+          <details><summary><svg class="icon" aria-hidden="true"><use href="#i-braces"/></svg>BibTeX</summary><pre>@article{ranjbar2025islr101,
   title={ISLR101: An Iranian Word-Level Sign Language Recognition Dataset},
   author={Ranjbar, Hossein and Taheri, Alireza},
   journal={IEEE Access},
   volume={13}, pages={96147--96158},
   year={2025}, doi={10.1109/ACCESS.2025.3574074}
-}</pre></details></div></div>
-    </article>
-    <article class="paper">
-
-        <div class="paper-art">
-        <img
-          src="assets/IIGA_Architecture.png"
-          alt="Proposed Architecture - Inter-Intra Gloss Attention"
-          loading="lazy">
+}</pre></details>
         </div>
-      <!-- <div class="paper-art art-attn" aria-hidden="true"><svg viewBox="0 0 180 114"><path class="connections" d="m35 34 55 46 55-46M35 80l55-46 55 46M35 34h110M35 80h110"/><g><rect x="22" y="21" width="26" height="26" rx="4"/><rect x="77" y="21" width="26" height="26" rx="4"/><rect x="132" y="21" width="26" height="26" rx="4"/><rect x="22" y="67" width="26" height="26" rx="4"/><rect x="77" y="67" width="26" height="26" rx="4"/><rect x="132" y="67" width="26" height="26" rx="4"/></g></svg><span>Intra–inter attention</span></div> -->
-      <div class="paper-content"><p class="venue">Multimedia Tools and Applications · 2025</p><h3><a href="https://doi.org/10.1007/s11042-025-20721-5">Continuous Sign Language Recognition Using Intra-Inter Gloss Attention</a></h3><p class="authors"><strong>Hossein Ranjbar</strong>, Alireza Taheri</p><p class="paper-summary">Local and global temporal attention for continuous recognition; 20.4% test WER on PHOENIX-2014.</p><div class="paper-links"><a href="https://doi.org/10.1007/s11042-025-20721-5">Paper</a><a href="https://arxiv.org/abs/2406.18333">arXiv</a><a href="https://github.com/HoseinRanjbar/CSLR-IIGA">Code</a><details><summary>BibTeX</summary><pre>@article{ranjbar2025iiga,
+      </div>
+    </article>
+
+    <article class="paper">
+      <a class="paper-art" href="assets/IIGA_Architecture.png" data-lightbox>
+        <img src="assets/IIGA_Architecture.png" alt="Proposed Architecture - Inter-Intra Gloss Attention" loading="lazy" decoding="async">
+        <span class="zoom-hint" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+      </a>
+      <div class="paper-content">
+        <p class="venue">Multimedia Tools and Applications · 2025</p>
+        <h3><a href="https://doi.org/10.1007/s11042-025-20721-5">Continuous Sign Language Recognition Using Intra-Inter Gloss Attention</a></h3>
+        <p class="authors"><strong>Hossein Ranjbar</strong>, Alireza Taheri</p>
+        <p class="paper-summary">Local and global temporal attention for continuous recognition; 20.4% test WER on PHOENIX-2014.</p>
+        <div class="paper-links">
+          <a href="https://doi.org/10.1007/s11042-025-20721-5"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Paper</a>
+          <a href="https://arxiv.org/abs/2406.18333"><svg class="icon" aria-hidden="true"><use href="#i-arxiv"/></svg>arXiv</a>
+          <a href="https://github.com/HoseinRanjbar/CSLR-IIGA"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Code</a>
+          <details><summary><svg class="icon" aria-hidden="true"><use href="#i-braces"/></svg>BibTeX</summary><pre>@article{ranjbar2025iiga,
   title={Continuous sign language recognition using intra-inter gloss attention},
   author={Ranjbar, Hossein and Taheri, Alireza},
   journal={Multimedia Tools and Applications},
   volume={84}, pages={38873--38891},
   year={2025}, doi={10.1007/s11042-025-20721-5}
-}</pre></details></div></div>
+}</pre></details>
+        </div>
+      </div>
     </article>
   </section>
-  <section id="research">
-    <h2>What I’m working on</h2>
+
+  <section id="research" class="research">
+    <div class="section-heading"><h2>What I’m working on</h2></div>
     <p>My PhD explores generative models for natural sign language motion. I’m especially interested in generating motion between sparse keyframes while preserving the hand shapes, timing, and facial expressions that carry linguistic meaning.</p>
     <div class="research-topics"><span>Motion inbetweening</span><span>Latent motion representations</span><span>Diffusion models</span><span>Controllable generation</span></div>
-    <div class="experience"><h3>Research experience</h3><div><span class="experience-date">2026–present</span><p><strong>PhD Researcher · LISN, Université Paris-Saclay</strong><br>Sign language synthesis using generative AI.</p></div><div><span class="experience-date">2024</span><p><strong>Research Associate · University of Zurich</strong><br>Sign language video editing and multi-GPU video diffusion inference.</p></div><div><span class="experience-date">MSc research</span><p><strong>Sharif University of Technology</strong><br>Continuous sign language recognition and the ISLR101 dataset.</p></div></div>
+    <div class="experience">
+      <h3>Research experience</h3>
+      <div class="timeline">
+        <div class="experience-row"><span class="experience-date">2026–present</span><p><strong>PhD Researcher · LISN, Université Paris-Saclay</strong><br>Sign language synthesis using generative AI.</p></div>
+        <div class="experience-row"><span class="experience-date">2024</span><p><strong>Research Associate · University of Zurich</strong><br>Sign language video editing and multi-GPU video diffusion inference.</p></div>
+        <div class="experience-row"><span class="experience-date">MSc research</span><p><strong>Sharif University of Technology</strong><br>Continuous sign language recognition and the ISLR101 dataset.</p></div>
+      </div>
+    </div>
   </section>
+
   <section id="beyond" class="beyond">
-    <p class="eyebrow">OUTSIDE THE LAB</p><h2>A little beyond research</h2>
+    <p class="eyebrow">OUTSIDE THE LAB</p>
+    <h2>A little beyond research</h2>
     <p>I enjoy football, swimming, and table tennis. I’m also curious about physics and chemistry, and love conversations about how the universe works. Before my PhD, I spent several years teaching chemistry.</p>
     <p>Based in the Paris region, I’m learning French and French Sign Language.</p>
   </section>
-  <section id="contact" class="contact"><h2>Let’s connect</h2><p>I’m interested in conversations about sign language technology, human motion, and generative AI.</p><a href="https://www.linkedin.com/in/hosein-ranjbar-45311723a/">Find me on LinkedIn</a><span class="divider">/</span><a href="https://github.com/HoseinRanjbar">Explore my GitHub</a></section>
-  <footer><span>© <span id="year">2026</span> Hossein Ranjbar</span><a href="#about">Back to top</a></footer>
+
+  <section id="contact" class="contact">
+    <h2>Let’s connect</h2>
+    <p>I’m interested in conversations about sign language technology, human motion, and generative AI.</p>
+    <div class="contact-actions">
+      <a class="button button-primary" href="https://www.linkedin.com/in/hosein-ranjbar-45311723a/"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>Find me on LinkedIn</a>
+      <a class="button" href="https://github.com/HoseinRanjbar"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Explore my GitHub</a>
+    </div>
+  </section>
+
+  <footer><span>© <span id="year">2026</span> Hossein Ranjbar</span><a href="#about">Back to top<svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></footer>
 </main>
 </div>
+
+<dialog class="lightbox" id="lightbox" aria-label="Figure viewer">
+  <button class="lightbox-close" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <figure>
+    <div class="lightbox-media"></div>
+    <figcaption></figcaption>
+  </figure>
+</dialog>
+
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "97011279606345d7968e580412e7bfa1"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
